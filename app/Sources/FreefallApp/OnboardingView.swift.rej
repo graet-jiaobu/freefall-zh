@@ -1,0 +1,86 @@
+diff a/app/Sources/FreefallApp/OnboardingView.swift b/app/Sources/FreefallApp/OnboardingView.swift	(rejected hunks)
+@@ -127,9 +127,9 @@ struct OnboardingView: View {
+ 
+     var primaryTitle: String {
+         switch flow.step {
+-        case .share: return "I understand"
+-        case .practice: return "Done"
+-        default: return "Continue"
++        case .share: return L10n.string("I understand")
++        case .practice: return L10n.string("Done")
++        default: return L10n.string("Continue")
+         }
+     }
+ 
+@@ -278,14 +281,16 @@ struct OnboardingView: View {
+     }
+ 
+     var skipHint: String {
+-        if let target = flow.skipTarget(facts) { return "Keeps the defaults and goes to \(target.name)" }
+-        return "Keeps the defaults and finishes setup"
++        if let target = flow.skipTarget(facts) {
++            return String(format: L10n.string("Keeps the defaults and goes to %@"), L10n.string(target.name))
++        }
++        return L10n.string("Keeps the defaults and finishes setup")
+     }
+ 
+     var footerNote: String? {
+         switch flow.step {
+-        case .permissions: return "\(grantedCount) of 3 allowed"
+-        case .practice where !flow.canFinish(facts): return "Agree to what is sent first"
++        case .permissions: return String(format: L10n.string("%d of 3 allowed"), grantedCount)
++        case .practice where !flow.canFinish(facts): return L10n.string("Agree to what is sent first")
+         default: return nil
+         }
+     }
+@@ -296,14 +301,14 @@ struct OnboardingView: View {
+ 
+     var copy: Copy {
+         switch flow.step {
+-        case .agent: return Copy(title: "Pick your agent", subtitle: "It plans every step. Use an account already on this Mac, or set one up.")
+-        case .share: return Copy(title: "What is sent, and to whom", subtitle: "Nothing leaves your Mac until you agree.")
++        case .agent: return Copy(title: L10n.string("Pick your agent"), subtitle: L10n.string("It plans every step. Use an account already on this Mac, or set one up."))
++        case .share: return Copy(title: L10n.string("What is sent, and to whom"), subtitle: L10n.string("Nothing leaves your Mac until you agree."))
+         case .permissions:
+             return grantedCount == 3
+-                ? Copy(title: "All allowed", subtitle: "Freefall can see, hear and act. Nothing more to do here.")
+-                : Copy(title: "Let Freefall see, hear and act", subtitle: "Allowed ones fold away. Each button opens the right page in System Settings.")
+-        case .voice: return Copy(title: "Talk to it", subtitle: "Pick a speech model to keep your voice on this Mac. Answers appear written on screen.")
+-        case .practice: return Copy(title: "Try it safely", subtitle: "Optional. A practice app, right here; nothing on your Mac is touched.")
++                ? Copy(title: L10n.string("All allowed"), subtitle: L10n.string("Freefall can see, hear and act. Nothing more to do here."))
++                : Copy(title: L10n.string("Let Freefall see, hear and act"), subtitle: L10n.string("Allowed ones fold away. Each button opens the right page in System Settings."))
++        case .voice: return Copy(title: L10n.string("Talk to it"), subtitle: L10n.string("Pick a speech model to keep your voice on this Mac. Answers appear written on screen."))
++        case .practice: return Copy(title: L10n.string("Try it safely"), subtitle: L10n.string("Optional. A practice app, right here; nothing on your Mac is touched."))
+         }
+     }
+ 
+@@ -347,7 +352,7 @@ struct OnboardingView: View {
+                 privateAppRow
+                 Text(state.sendingText + ".").font(.callout).foregroundStyle(OB.ink2)
+             } else {
+-                Text(Disclosure.privateModeHint + " Turn it on here or later in Settings > Privacy.")
++                Text(Disclosure.privateModeHint + " " + L10n.string("Turn it on here or later in Settings > Privacy."))
+                     .font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
+             }
+         }
+@@ -436,16 +441,16 @@ struct OnboardingView: View {
+                 .background(RoundedRectangle(cornerRadius: 10).fill(OB.surface))
+                 .accessibilityHidden(true)
+             VStack(alignment: .leading, spacing: 3) {
+-                Text(p.name).font(.system(.title3, weight: .semibold)).foregroundStyle(OB.ink)
+-                Text(p.why).font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
+-                if isMic, let note = micNote { Text(note).font(.system(.callout, weight: .semibold)).foregroundStyle(OB.ink) }
++                Text(L10n.string(p.name)).font(.system(.title3, weight: .semibold)).foregroundStyle(OB.ink)
++                Text(L10n.string(p.why)).font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
++                if isMic, let note = micNote { Text(L10n.string(note)).font(.system(.callout, weight: .semibold)).foregroundStyle(OB.ink) }
+             }
+             .accessibilityElement(children: .combine)
+             Spacer(minLength: 8)
+             OBStatusTag(on: false, onText: "Allowed", offText: current ? "Next" : "Not yet")
+                 .accessibilityElement(children: .ignore)
+                 .obLabel("\(p.name): not allowed yet")
+-            Button(button) {
++            Button(L10n.string(button)) {
+                 if isMic {
+                     Task { await mic.resolve { PermissionsModel.open(p.pane) } }
+                 } else {

@@ -1,0 +1,26 @@
+diff a/app/Sources/FreefallApp/UpdateController.swift b/app/Sources/FreefallApp/UpdateController.swift	(rejected hunks)
+@@ -155,10 +155,10 @@ final class UpdateController: NSObject {
+ 
+     func askToDownload(_ o: UpdateCheck.Offer) {
+         state.updateNote = nil
+-        let a = alert("Freefall \(o.version) is available (you have \(o.current)). Download?",
+-                      "\(ByteCountFormatter.string(fromByteCount: o.asset.size, countStyle: .file)) from GitHub. "
+-                      + "Freefall checks its signature before anything is installed.",
+-                      buttons: ["Download", "Later", "Release notes"])
++        let a = alert(String(format: L10n.string("Freefall %@ is available (you have %@). Download?"), o.version, o.current),
++                      String(format: L10n.string("%@ from GitHub. Freefall checks its signature before anything is installed."),
++                             ByteCountFormatter.string(fromByteCount: o.asset.size, countStyle: .file)),
++                      buttons: [L10n.string("Download"), L10n.string("Later"), L10n.string("Release notes")])
+         switch a {
+         case .alertFirstButtonReturn: download(o)
+         case .alertThirdButtonReturn: if let u = o.notesURL { NSWorkspace.shared.open(u) }
+@@ -219,8 +219,7 @@ final class UpdateController: NSObject {
+ 
+     func install(_ s: UpdateInstaller.Staged) {
+         guard !appURL.path.contains("/AppTranslocation/") else {
+-            return fail("macOS is running Freefall from a temporary copy. Move Freefall to Applications, open it "
+-                        + "from there, then check again.", releases: nil)
++            return fail(L10n.string("macOS is running Freefall from a temporary copy. Move Freefall to Applications, open it from there, then check again."), releases: nil)
+         }
+         phase = .installing
+         state.session?.close()

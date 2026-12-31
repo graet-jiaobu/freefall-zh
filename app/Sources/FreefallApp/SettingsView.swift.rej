@@ -1,0 +1,35 @@
+diff a/app/Sources/FreefallApp/SettingsView.swift b/app/Sources/FreefallApp/SettingsView.swift	(rejected hunks)
+@@ -130,7 +131,7 @@ struct SettingsView: View {
+             }
+             Stepper(value: $state.countdown, in: 1...10) {
+                 VStack(alignment: .leading, spacing: 2) {
+-                    HStack { Text("Countdown"); Spacer(); Text("\(state.countdown) s").font(T.mono.monospacedDigit()).foregroundStyle(P.ink2) }
++                    HStack { Text("Countdown"); Spacer(); Text(String(format: L10n.string("%d s"), state.countdown)).font(T.mono.monospacedDigit()).foregroundStyle(P.ink2) }
+                     Text("How long a confirmation waits. If you don't choose Now, Freefall does not do it.").font(T.callout).foregroundStyle(P.ink2)
+                 }
+             }
+@@ -253,8 +254,8 @@ struct SettingsView: View {
+                 }
+                 Text(state.sendingText + ".").font(T.callout).foregroundStyle(P.ink2)
+                 Text(state.captureMode == .screen
+-                     ? "Every window on the display you are using streams to the model while Freefall runs, plus your voice and the text of the app you are using."
+-                     : "Only that app's windows are sent; everything else is blacked out, and Freefall reads and acts in that app only.")
++                     ? L10n.string("Every window on the display you are using streams to the model while Freefall runs, plus your voice and the text of the app you are using.")
++                     : L10n.string("Only that app's windows are sent; everything else is blacked out, and Freefall reads and acts in that app only."))
+                     .font(T.callout).foregroundStyle(P.ink2)
+                 if state.companion.memoryEnabled {
+                     Text(state.shownRecipients.isEmpty ? Disclosure.memoryLocal : Disclosure.memorySent)
+@@ -414,10 +415,10 @@ struct SettingsView: View {
+                 }
+                 .disabled(!state.voiceOn)
+                 Text(state.voiceEngine == .system
+-                     ? "Spoken on this Mac: no key, nothing leaves your computer. The talk keys or Esc stop it at once."
++                     ? L10n.string("Spoken on this Mac: no key, nothing leaves your computer. The talk keys or Esc stop it at once.")
+                      : (KeychainStore.has(account: "OPENAI_API_KEY")
+-                        ? "Each reply's text goes to OpenAI with your OpenAI key and plays as it streams. The talk keys or Esc stop it at once."
+-                        : "Needs an OpenAI key (Settings > Models). Until then replies are spoken on this Mac."))
++                        ? L10n.string("Each reply's text goes to OpenAI with your OpenAI key and plays as it streams. The talk keys or Esc stop it at once.")
++                        : L10n.string("Needs an OpenAI key (Settings > Models). Until then replies are spoken on this Mac.")))
+                     .font(T.callout).foregroundStyle(P.ink2)
+             }
+         }

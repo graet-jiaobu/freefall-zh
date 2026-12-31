@@ -1,0 +1,23 @@
+diff a/app/Sources/FreefallApp/OnboardingAgentStep.swift b/app/Sources/FreefallApp/OnboardingAgentStep.swift	(rejected hunks)
+@@ -38,7 +38,8 @@ extension OnboardingView {
+         let r = Disclosure.recipients(provider: provider, model: model, liveProvider: nil,
+                                       openAIKey: state.keyIsSaved("OPENAI_API_KEY"),
+                                       localBaseURL: state.localBaseURL, voiceLocal: state.voiceStaysLocal)
+-        return r.isEmpty ? "Data stays on this Mac" : "Data goes to \(Disclosure.list(r))"
++        return r.isEmpty ? L10n.string("Data stays on this Mac")
++            : String(format: L10n.string("Data goes to %@"), Disclosure.list(r))
+     }
+ 
+     func pick(_ name: String) {
+@@ -212,9 +213,9 @@ extension OnboardingView {
+                 } else {
+                     Group {
+                         if isStatic {
+-                            OBFieldLook(text: "Paste your \(chosen.name) key", placeholder: true)
++                            OBFieldLook(text: String(format: L10n.string("Paste your %@ key"), chosen.name), placeholder: true)
+                         } else {
+-                            SecureField("Paste your \(chosen.name) key", text: $keyDraft.value)
++                            SecureField(String(format: L10n.string("Paste your %@ key"), chosen.name), text: $keyDraft.value)
+                                 .textFieldStyle(.roundedBorder).font(.body)
+                                 .onSubmit(checkAndSaveKey)
+                         }

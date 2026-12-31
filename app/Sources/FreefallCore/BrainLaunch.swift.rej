@@ -1,0 +1,40 @@
+diff a/app/Sources/FreefallCore/BrainLaunch.swift b/app/Sources/FreefallCore/BrainLaunch.swift	(rejected hunks)
+@@ -41,7 +41,7 @@ public enum BrainLaunch {
+ 
+     public static let providers: [Provider] = [
+         Provider(name: "OpenRouter", vendor: "openrouter", keyAccount: "OPENROUTER_API_KEY",
+-                 defaultModel: "google/gemini-3.1-flash-lite", keyHint: "One key for many models: openrouter.ai/keys"),
++                 defaultModel: "google/gemini-3.1-flash-lite", keyHint: L10n.string("One key for many models: openrouter.ai/keys")),
+         Provider(name: "OpenAI", vendor: "openai", keyAccount: "OPENAI_API_KEY",
+                  defaultModel: "gpt-6-luna", keyHint: "platform.openai.com/api-keys"),
+         Provider(name: "Anthropic", vendor: "anthropic", keyAccount: "ANTHROPIC_API_KEY",
+@@ -50,12 +50,14 @@ public enum BrainLaunch {
+                  defaultModel: "gemini-3.1-flash-lite", keyHint: "aistudio.google.com/apikey"),
+         Provider(name: "DeepSeek", vendor: "deepseek", keyAccount: "DEEPSEEK_API_KEY",
+                  defaultModel: "deepseek-flash", keyHint: "platform.deepseek.com/api_keys"),
++        Provider(name: "Volcengine Ark", vendor: "ark", keyAccount: "ARK_API_KEY",
++                 defaultModel: "deepseek-v4.1-flash-1214", keyHint: "console.volcengine.com/ark"),
+         Provider(name: "Local", vendor: "ollama", keyAccount: nil,
+-                 defaultModel: "qwen2.5vl:7b", keyHint: "Runs on this Mac with Ollama, no key needed"),
++                 defaultModel: "qwen2.5vl:7b", keyHint: L10n.string("Runs on this Mac with Ollama, no key needed")),
+         Provider(name: ChatGPTPlan.providerName, vendor: "chatgpt", keyAccount: nil,
+-                 defaultModel: "default", keyHint: "Uses your own Codex CLI (codex login), no API key"),
++                 defaultModel: "default", keyHint: L10n.string("Uses your own Codex CLI (codex login), no API key")),
+         Provider(name: "Demo", vendor: "fake", keyAccount: nil,
+-                 defaultModel: "demo", keyHint: "A scripted model for a first look: no key, no network"),
++                 defaultModel: "demo", keyHint: L10n.string("A scripted model for a first look: no key, no network")),
+     ]
+ 
+     /// Every Keychain account the app can store (Settings > Models > API keys).
+@@ -109,9 +111,9 @@ public enum BrainLaunch {
+     /// in the app are not pushed to it.
+     public static func externalBrainNote(brainURL: String, provider name: String, keySaved: Bool) -> String {
+         let p = provider(named: name)
+-        var note = "Using the brain already running at \(brainURL)."
++        var note = String(format: L10n.string("Using the brain already running at %@."), brainURL)
+         if let account = p.keyAccount, keySaved {
+-            note += " Your \(p.name) key is saved in Freefall, but this brain was started outside the app and uses its own environment (\(account))."
++            note += " " + String(format: L10n.string("Your %@ key is saved in Freefall, but this brain was started outside the app and uses its own environment (%@)."), p.name, account)
+         }
+         return note
+     }

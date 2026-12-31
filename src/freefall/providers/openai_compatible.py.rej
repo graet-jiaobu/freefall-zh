@@ -1,0 +1,11 @@
+diff a/src/freefall/providers/openai_compatible.py b/src/freefall/providers/openai_compatible.py	(rejected hunks)
+@@ -18,6 +18,9 @@
+ # reads `think`. Ollama ignores fields it does not know, so both are sent and
+ # whichever this Ollama version reads takes effect.
+ OLLAMA_THINK_OFF = {"reasoning_effort": "none", "think": False}
++# Volcengine Ark turns DeepSeek reasoning off this way; without it the model
++# can spend the whole answer budget thinking and return no text.
++ARK_THINK_OFF = {"thinking": {"type": "disabled"}}
+ 
+ 
+ def build_payload(model: str, messages: list[Message], images: Sequence[Frame], max_tokens: int) -> dict:
