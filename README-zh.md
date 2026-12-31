@@ -9,7 +9,7 @@ Freefall 是一个开源的 macOS 桌面智能体：按住快捷键说话，它�
 
 ## 下载安装
 
-1. 到 [Releases](../../releases) 页面下载 `Freefall-zh.dmg`（约 28MB，含内嵌 brain，无需另装 Python）
+1. 到 [Releases](https://github.com/graet-jiaobu/freefall-zh/releases) 页面下载 `Freefall-zh.dmg`（约 28MB，含内嵌 brain，无需另装 Python）
 2. 打开 DMG，把 Freefall.app 拖进 Applications
 3. 首次启动时授予三个权限：**屏幕录制、辅助功能、麦克风**（弹窗已经是中文）
 4. 完成

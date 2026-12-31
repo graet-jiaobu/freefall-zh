@@ -1,0 +1,12 @@
+# Freefall brain 配置示例 —— 复制到 ~/.config/freefall/config.toml 后按需修改
+# 接本地模型（Ollama / LM Studio / 本地 Splash 等 OpenAI 兼容服务）不需要 API key
+
+[base_urls]
+openai-compatible = "http://127.0.0.1:8000/v1"   # 本地模型服务地址
+
+[models]
+planner = "openai-compatible:你的模型名"          # 必须带 openai-compatible: 前缀
+decider = "local"                                # local = 离线启发式，不发网络请求
+
+# 可选：中文语音识别（本机 Whisper，中文识别良好）
+# stt_language = "zh"
